@@ -20,6 +20,7 @@ public class FilterParser {
     private final List<String> multiChoiceMatches = new ArrayList<>();
     private final List<String> negativeMatches = new ArrayList<>();
     private final List<String> mandatoryMatches = new ArrayList<>();
+    // todo add --negative case handling. test the rest after
     private final String FILTER_REGEX = "^(.*,)?\\s*(\\([^)]+\\))?\\s*([^\\-\\s,][^\\-]*)?\\s*((?:\\s*-[^\\-\\s]+)+)?\\s*$";
 
     /**
@@ -78,7 +79,7 @@ public class FilterParser {
                 + (vacancyTitle == null ? "" : vacancyTitle));
     }
 
-    public boolean isStringApplicable(String string) {
+    private boolean isStringApplicable(String string) {
         if(companyMatch != null && !string.startsWith(companyMatch)) {
             return false;
         }
@@ -86,25 +87,33 @@ public class FilterParser {
         string = string.toLowerCase();
 
         for (String negativeMatch : negativeMatches) {
-            if (string.contains(negativeMatch)) {
+            if (containsWord(string, negativeMatch)) {
                 return false;
             }
         }
 
         for (String defaultMatch : mandatoryMatches) {
-            if (!string.contains(defaultMatch)) {
+            if (!containsWord(string, defaultMatch)) {
                 return false;
             }
         }
 
         boolean result = true;
         for (String multiChoiceMatch : multiChoiceMatches) {
-            if (string.contains(multiChoiceMatch)) {
+            if (containsWord(string, multiChoiceMatch)) {
                 return true;
             }
             result = false;
         }
 
         return result;
+    }
+
+    private boolean containsWord(String text, String word) {
+        String regex = "(?<!\\w)" + Pattern.quote(word) + "(?!\\w)";
+        return Pattern.compile(regex,
+                        Pattern.UNICODE_CHARACTER_CLASS | Pattern.CASE_INSENSITIVE)
+                .matcher(text)
+                .find();
     }
 }

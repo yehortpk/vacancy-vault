@@ -29,6 +29,7 @@ class FilterParserTest {
         FilterParser parser = new FilterParser("(Backend|Fullstack) Java -Senior");
 
         assertThat(parser.isVacancyApplicable("Acme", "Java Backend Developer")).isTrue();
+        assertThat(parser.isVacancyApplicable("Acme", "Fullstack Java  Developer")).isTrue();
         assertThat(parser.isVacancyApplicable("Acme", "Senior Java Backend Developer")).isFalse();
     }
 
@@ -42,4 +43,21 @@ class FilterParserTest {
     void Constructor_SpaceAfterMinus_ShouldThrow() {
         assertThatThrownBy(() -> new FilterParser("java - senior")).isInstanceOf(RuntimeException.class);
     }
-}
+
+    @Test
+    void IsVacancyApplicable_EmbeddedMandatory_ShouldReturnFalse() {
+        assertThat(new FilterParser("java -senior").isVacancyApplicable("", "Senior FirstWordJavaSecondWord Developer")).isFalse();
+    }
+
+    @Test
+    void IsVacancyApplicable_EmbeddedOptional_ShouldReturnFalse() {
+        assertThat(new FilterParser("(ai|ml) -senior").isVacancyApplicable("", "Senior Developer in Dubai")).isFalse();
+    }
+
+    @Test
+    void IsVacancyApplicable_Cyrillic_filters_ShouldReturnTrue() {
+        FilterParser parser = new FilterParser("розробник -senior -lead");
+
+        assertThat(parser.isVacancyApplicable("", "junior розробник c++")).isTrue();
+    }
+ }
