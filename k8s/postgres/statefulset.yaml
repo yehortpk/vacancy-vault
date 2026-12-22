@@ -37,12 +37,12 @@ spec:
                   name: vv-postgres-env
                   key: POSTGRES_DB
           volumeMounts:
-            - name: postgres-data
+            - name: vv-postgres-data
               mountPath: /var/lib/postgresql/data
               subPath: pgdata
   volumeClaimTemplates:
     - metadata:
-        name: postgres-data
+        name: vv-postgres-data
       spec:
         accessModes:
           - ReadWriteOnce

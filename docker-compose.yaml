@@ -184,6 +184,8 @@ services:
       timeout: 10s
       retries: 10
       start_period: 40s
+    volumes:
+      - vv-kafka_data:/var/lib/kafka/data
 
   postgres:
     image: postgres:16.2
@@ -226,6 +228,7 @@ networks:
 volumes:
   vv-postgres-data:
   vv-mongo-data:
+  vv-kafka-data:
   frontend-node-modules:
   crawler-admin-ui-node-modules:
   maven-home:

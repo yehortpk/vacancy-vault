@@ -39,7 +39,11 @@ spec:
                 secretKeyRef:
                   name: vv-postgres-secret
                   key: POSTGRES_PASSWORD
-
+            - name: KAFKA_VACANCIES_TOPIC
+              valueFrom:
+                configMapKeyRef:
+                  name: vv-dashboard-env
+                  key: KAFKA_VACANCIES_TOPIC
           volumeMounts:
             - name: maven-repo
               mountPath: /home/ubuntu/.m2
