@@ -1,7 +1,0 @@
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: vv-postgres-env
-data:
-  POSTGRES_DB: notifier
-  POSTGRES_USER: notifier

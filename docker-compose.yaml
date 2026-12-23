@@ -185,7 +185,7 @@ services:
       retries: 10
       start_period: 40s
     volumes:
-      - vv-kafka_data:/var/lib/kafka/data
+      - vv-kafka-data:/var/lib/kafka/data
 
   postgres:
     image: postgres:16.2

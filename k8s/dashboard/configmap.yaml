@@ -1,6 +1,0 @@
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: vv-dashboard-env
-data:
-  KAFKA_VACANCIES_TOPIC: vacancies
