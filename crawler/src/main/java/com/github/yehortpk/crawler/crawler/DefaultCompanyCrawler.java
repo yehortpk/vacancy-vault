@@ -124,9 +124,17 @@ public abstract class DefaultCompanyCrawler implements CompanyCrawler {
                     crawlerProgress));
         }
 
-        return vacancyFutures.stream()
+        List<VacancyDTO> vacancies = vacancyFutures.stream()
                 .map(CompletableFuture::join)
                 .toList();
+        return filterVacancies(vacancies);
+    }
+
+    /**
+     * Creates filter for crawlers to override in case they need access to resulting set of crawled vacancies.
+     */
+    protected List<VacancyDTO> filterVacancies(List<VacancyDTO> vacancies) {
+        return vacancies;
     }
 
     /**
